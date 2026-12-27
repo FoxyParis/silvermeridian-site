@@ -29,8 +29,19 @@
     <h2 id="reels-title">Watch the Shredders in action</h2>
     <p><strong>Dennis on the dance floor</strong><br>
       <a href="https://www.tiktok.com/@laurenparis43/video/7722284682527935767" aria-label="Watch Dennis on the dance floor on TikTok">TikTok ↗</a> &nbsp;·&nbsp; <a href="https://www.instagram.com/laurenparis168/reel/DhSYIvgI3uU/" aria-label="Watch Dennis on the dance floor on Instagram">Instagram ↗</a></p>
-    <p><strong>Daisy’s New Year’s resolution</strong><br>
-      <a href="https://www.tiktok.com/@laurenparis43/video/7723977386781445409" aria-label="Watch Daisy’s New Year’s resolution on TikTok">TikTok ↗</a> &nbsp;·&nbsp; <a href="https://www.instagram.com/laurenparis168/reel/DhdDbbbo3B4/" aria-label="Watch Daisy’s New Year’s resolution on Instagram">Instagram ↗</a></p>
+    <div id="daisy-feature">
+      <p><strong>Daisy and the £9,000 chair</strong><br>
+      <a href="https://www.instagram.com/laurenparis168/reel/Dg_GDwRo6Gv/" aria-label="Watch Daisy and the £9,000 chair on Instagram">Instagram ↗</a></p>
+    </div>
+    <template id="new-year-reel"><p><strong>Daisy’s New Year’s resolution</strong><br>
+      <a href="https://www.tiktok.com/@laurenparis43/video/7723977386781445409" aria-label="Watch Daisy’s New Year’s resolution on TikTok">TikTok ↗</a> &nbsp;·&nbsp; <a href="https://www.instagram.com/laurenparis168/reel/DhdDbbbo3B4/" aria-label="Watch Daisy’s New Year’s resolution on Instagram">Instagram ↗</a></p></template>
+    <script>
+      if (Date.now() < Date.parse('2027-01-07T00:00:00Z')) {
+        document.getElementById('daisy-feature').replaceChildren(
+          document.getElementById('new-year-reel').content.cloneNode(true)
+        );
+      }
+    </script>
     <p><strong>The Shredders Christmas Choir</strong><br>
       <a href="https://www.tiktok.com/@laurenparis43/video/7722177223465159958" aria-label="Watch The Shredders Christmas Choir on TikTok">TikTok ↗</a></p>
     <p><a class="button" href="https://www.instagram.com/laurenparis168/reels/">Watch Instagram Reels ↗</a></p>
