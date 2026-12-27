@@ -1,0 +1,29 @@
+*{box-sizing:border-box}
+:root{--wine:#610d2a;--paper:#fffaf3;--ink:#34232b}
+body{margin:0;background:var(--paper);color:var(--ink);font:1.08rem/1.58 system-ui,sans-serif}
+header,main,footer{width:min(92%,1060px);margin:auto}
+header,nav,footer{display:flex;align-items:center;flex-wrap:wrap;gap:1.2rem}
+header,footer{justify-content:space-between;padding:22px 0;border-bottom:1px solid #dfc9bd}
+footer{border-top:1px solid #dfc9bd;border-bottom:0;font-size:.93rem;margin-top:48px}
+a{color:var(--wine);text-underline-offset:.24em;font-weight:680;overflow-wrap:anywhere}
+a:hover{color:#ad2e4d}
+a:focus-visible{outline:3px solid #bd5142;outline-offset:5px}
+.brand,h1,h2{font-family:Georgia,serif;color:var(--wine);font-weight:900;line-height:1.04;letter-spacing:-.035em}
+.brand{font-size:1.58rem;text-decoration:none}
+nav{font-size:.96rem}
+nav a:not([aria-current]){text-decoration:none}
+h1{font-size:clamp(2.7rem,6.6vw,5.2rem);margin:.17em 0 .32em}
+h2{font-size:clamp(1.65rem,3.4vw,2.3rem);margin:0 0 .4em}
+p{margin:0 0 1em}
+.kicker{font-size:.79rem;letter-spacing:.13em;text-transform:uppercase;font-weight:800;color:#923545}
+.hero,.feature{display:grid;grid-template-columns:1.45fr 1fr;align-items:center;gap:4%;padding:clamp(28px,5vw,65px) 0}
+img{width:100%;height:auto;max-width:408px;justify-self:center;display:block}
+.hero img{background:#ffdfd2;border-radius:50%;transform:rotate(4deg);width:92%}
+.feature{background:var(--wine);border-radius:30px;padding:4%;color:white;grid-template-columns:1fr 1.55fr}
+.feature a,.feature h2{color:white}
+.button{display:inline-block;padding:.85em 1.4em;border-radius:50px;color:white;background:var(--wine);text-decoration:none}
+.button:hover{background:#922e50;color:white}
+article{max-width:760px;margin:0 auto}
+section{padding:26px 0;border-top:1px solid #dfc9bd}
+section p:last-child,footer p{margin:0}
+@media(max-width:680px){header{gap:14px}.hero,.feature{grid-template-columns:1fr;gap:20px}.hero img,.feature img{max-width:230px}.feature{padding:24px}nav{gap:16px}body{font-size:1rem}footer{gap:12px}}
