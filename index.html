@@ -35,6 +35,16 @@
     .sm-hero-film .sm-replay:focus-visible { outline:2px solid white; outline-offset:2px; }
     .sm-hero-film .sm-replay[hidden] { display:none; }
   </style>
+<style>
+.projects-grid > .sj-art { grid-column:1 / -1; display:grid; place-items:center; min-height:0; padding:0; background:transparent; }
+.sj-site-link { margin-top:12px; font-weight:600; text-decoration:underline; text-underline-offset:3px; }
+.sj-film { position:relative; width:100%; max-width:440px; aspect-ratio:848/484; overflow:hidden; border-radius:16px; background:#f8eadd; }
+.sj-film img,.sj-film video { display:block; width:100%; height:100%; object-fit:contain; }
+.sj-film video { position:absolute; inset:0; }
+.sj-film [hidden] { display:none; }
+.sj-replay { position:absolute; right:8px; bottom:8px; border:1px solid #ffffff88; border-radius:999px; background:#33251dcc; color:white; font:600 12px sans-serif; padding:8px 12px; cursor:pointer; }
+.sj-replay:focus-visible { outline:2px solid #222; outline-offset:2px; }
+</style>
 </head>
 
 <body>
@@ -173,21 +183,14 @@
         </div>
 
         <div class="projects-grid">
-          <article class="project-card project-featured">
-            <div class="project-art project-art-journeys project-art-image">
-              <img src="images/978ECE0F-35D6-4C4C-B2A4-A3A8BA1CA519.png" alt="Sapphic Journeys">
-              <span class="project-badge project-badge-launch">Launching soon</span>
+          <div class="sj-art">
+              <div class="sj-film">
+                <img src="images/sj-logo-final.jpg" alt="Sapphic Journeys — Travel. Connect. Explore. Belong." width="848" height="484">
+                <video muted playsinline preload="none" aria-hidden="true" hidden></video>
+                <button type="button" class="sj-replay" aria-label="Play Sapphic Journeys logo animation">&#8635; Play</button>
+              </div>
+              <a class="sj-site-link" href="https://www.sapphicjourneys.uk" target="_blank" rel="noopener noreferrer">sapphicjourneys.uk</a>
             </div>
-            <div class="project-body">
-              <p class="project-type">Launching soon</p>
-              <h3>Sapphic Journeys</h3>
-              <p class="project-launch-line">Travel chemistry, wherever your next journey takes you.</p>
-              <p>
-                A new kind of sapphic travel experience, created around connection, belonging and the possibilities that begin when our journeys cross.
-              </p>
-              <a class="project-launch-link" href="https://www.sapphicjourneys.uk" target="_blank" rel="noopener noreferrer">sapphicjourneys.uk</a>
-            </div>
-          </article>
 
           <article class="project-card">
             <div class="project-art project-art-image project-art-bibs">
@@ -370,5 +373,19 @@
       play();
     })();
   </script>
+<script>
+(() => {
+ const pane=document.querySelector('.sj-film'); if(!pane) return;
+ const v=pane.querySelector('video'), b=pane.querySelector('button');
+ const still=()=>{v.hidden=true;b.hidden=false;};
+ v.addEventListener('ended',still); v.addEventListener('error',still);
+ v.addEventListener('playing',()=>{v.hidden=false;b.hidden=true;b.textContent='↻ Replay';try{sessionStorage.setItem('sjLogoPlayed','1')}catch(e){}});
+ const play=()=>{if(!v.getAttribute('src'))v.src='images/sj-logo.mp4';try{v.currentTime=0}catch(e){}v.play().catch(still);};
+ b.addEventListener('click',play);
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window){
+ const observer=new IntersectionObserver(entries=>{if(!entries.some(e=>e.isIntersecting))return;observer.disconnect();try{if(sessionStorage.getItem('sjLogoPlayed'))return}catch(e){}play();},{threshold:0.5});observer.observe(pane);
+ }
+})();
+</script>
 </body>
 </html>
