@@ -36,7 +36,13 @@
     .sm-hero-film .sm-replay[hidden] { display:none; }
   </style>
 <style>
-.projects-grid > .sj-art { grid-column:1 / -1; display:grid; place-items:center; min-height:0; padding:0; background:transparent; }
+.projects-grid > .sj-art { grid-column:1 / -1; display:grid; grid-template-columns:minmax(0,440px) minmax(0,1fr); align-items:center; justify-content:center; gap:clamp(24px,5vw,64px); min-height:0; padding:0; background:transparent; }
+.sj-media { display:grid; justify-items:center; min-width:0; }
+.sj-brand-copy { max-width:520px; }
+.sj-brand-copy h3 { margin:0 0 12px; font-size:clamp(24px,3vw,34px); line-height:1.2; }
+.sj-brand-copy p { margin:0 0 12px; }
+.sj-brand-copy .sj-status { font-size:12px; font-weight:600; letter-spacing:.04em; }
+@media(max-width:700px) { .projects-grid > .sj-art { grid-template-columns:minmax(0,1fr); gap:24px; } .sj-brand-copy { text-align:center; justify-self:center; } }
 .sj-site-link { margin-top:12px; font-weight:600; text-decoration:underline; text-underline-offset:3px; }
 .sj-film { position:relative; width:100%; max-width:440px; aspect-ratio:848/484; overflow:hidden; border-radius:16px; background:#f8eadd; }
 .sj-film img,.sj-film video { display:block; width:100%; height:100%; object-fit:contain; }
@@ -184,12 +190,20 @@
 
         <div class="projects-grid">
           <div class="sj-art">
+              <div class="sj-media">
               <div class="sj-film">
                 <img src="images/sj-logo-final.jpg" alt="Sapphic Journeys — Travel. Connect. Explore. Belong." width="848" height="484">
                 <video muted playsinline preload="none" aria-hidden="true" hidden></video>
                 <button type="button" class="sj-replay" aria-label="Play Sapphic Journeys logo animation">&#8635; Play</button>
               </div>
               <a class="sj-site-link" href="https://www.sapphicjourneys.uk" target="_blank" rel="noopener noreferrer">sapphicjourneys.uk</a>
+              </div>
+              <div class="sj-brand-copy">
+                <h3>Bringing a brand to life.</h3>
+                <p class="sj-status">In production · Pending release</p>
+                <p>Brand identity, creative direction, cinematic presentation and digital experience design by Silver Meridian.</p>
+                <p>The Sapphic Journeys app, designed and developed by Silver Meridian, is currently in production and pending release.</p>
+              </div>
             </div>
 
           <article class="project-card">
