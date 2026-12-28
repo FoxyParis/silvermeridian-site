@@ -14,16 +14,30 @@
     .sm-hero-stack { display:grid; gap:20px; min-width:0; }
     .sm-hero-film { position:relative; overflow:hidden; border-radius:var(--radius-lg); background:#000; }
   </style>
+  <style>
+    .sm-wide-banner { display:block; width:100%; background:#030a22; }
+    .sm-wide-banner img { display:block; width:100%; height:auto; }
+    .site-header .nav-wrap { min-height:60px; justify-content:flex-end; }
+    .site-header .menu-button { flex-shrink:0; }
+    @media (max-width:760px) {
+      .site-header { background:#030a22; }
+      .sm-wide-banner { box-sizing:border-box; padding-right:52px; min-height:48px; display:flex; align-items:center; }
+      .site-header .nav-wrap { position:absolute; inset:0; width:100%; max-width:none; min-height:0; padding:0 4px; box-sizing:border-box; pointer-events:none; }
+      .site-header .menu-button { pointer-events:auto; display:block; margin-left:auto; }
+      .site-header .menu-button span:not(.sr-only) { background:#f1f5ff; }
+      .site-header .menu-button:focus-visible { outline:2px solid white; outline-offset:-3px; }
+      .site-header .site-nav { pointer-events:auto; }
+    }
+  </style>
 </head>
 
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header" id="top">
+    <a class="sm-wide-banner" href="#top" aria-label="Silver Meridian home"><img src="images/SM-banner-corrected.webp" width="2400" height="400" alt="Silver Meridian"></a>
     <div class="shell nav-wrap">
-      <a class="brand" href="#top" aria-label="Silver Meridian home">
-        <img src="images/Silver-Meridian-Banner.png" alt="Silver Meridian">
-      </a>
+
 
       <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav">
         <span class="sr-only">Open navigation</span>
