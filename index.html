@@ -51,6 +51,18 @@
 .sj-replay { position:absolute; right:8px; bottom:8px; border:1px solid #ffffff88; border-radius:999px; background:#33251dcc; color:white; font:600 12px sans-serif; padding:8px 12px; cursor:pointer; }
 .sj-replay:focus-visible { outline:2px solid #222; outline-offset:2px; }
 </style>
+<style>
+.smc-feature{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);align-items:center;gap:clamp(24px,5vw,64px);padding-bottom:32px;border-bottom:1px solid var(--line);margin-bottom:10px}
+.smc-film{position:relative;max-width:440px;width:100%;justify-self:center}
+.smc-film video{display:block;width:100%;height:auto;border-radius:16px;background:#d6cbe4}
+.smc-film button{position:absolute;bottom:10px;right:10px;min-height:44px;padding:0 16px;color:white;border:1px solid #ffffff99;border-radius:30px;background:#091535e8;font:600 13px system-ui;cursor:pointer}
+.smc-film .smc-sound{left:10px;right:auto}
+.smc-feature h3{font:700 clamp(36px,4vw,58px)/1.1 Georgia,serif;margin:8px 0}
+.smc-feature .smc-line{font:italic clamp(21px,2.2vw,30px)/1.3 Georgia,serif;margin:0 0 20px}
+.smc-feature p{margin:0 0 10px}
+.smc-feature small{display:block;margin-top:6px;color:#515c74}
+@media(max-width:700px){.projects-grid>.smc-feature{grid-template-columns:minmax(0,1fr);text-align:center}}
+</style>
 </head>
 
 <body>
@@ -189,6 +201,21 @@
         </div>
 
         <div class="projects-grid">
+          <article class="smc-feature" aria-labelledby="smc-title">
+            <div class="smc-film">
+              <video muted playsinline loop preload="none" width="840" height="632" poster="images/classifieds-teaser.jpg" src="images/classifieds-wind.mp4" aria-label="Two women reach for the last Get a Life slip on a Silver Meridian Classifieds poster."></video>
+              <button type="button" class="smc-sound">Sound on</button>
+              <button type="button" class="smc-play">Play</button>
+            </div>
+            <div>
+              <p class="eyebrow">Silver Meridian Classifieds</p>
+              <h3 id="smc-title">GET A LIFE.</h3>
+              <p class="smc-line">What happens next is classified.</p>
+              <p>Want to be in the loop?</p>
+              <a class="button button-primary" href="mailto:paris@silvermeridian.co.uk?subject=Silver%20Meridian%20Classifieds%20launch&amp;body=Please%20email%20me%20when%20Silver%20Meridian%20Classifieds%20launches.">Let me know when it launches</a>
+              <small>Opens your email app</small>
+            </div>
+          </article>
           <div class="sj-art">
               <div class="sj-media">
               <div class="sj-film">
@@ -418,6 +445,42 @@
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window){
  const observer=new IntersectionObserver(entries=>{if(!entries.some(e=>e.isIntersecting))return;observer.disconnect();try{if(sessionStorage.getItem('sjLogoPlayed'))return}catch(e){}play();},{threshold:0.5});observer.observe(pane);
  }
+})();
+</script>
+<script>
+(() => {
+  const panel = document.querySelector('.smc-film');
+  const film = panel.querySelector('video');
+  const play = panel.querySelector('.smc-play');
+  const sound = panel.querySelector('.smc-sound');
+  let manualPause = false;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  function sync() {
+    play.textContent = film.paused ? 'Play' : 'Pause';
+    sound.textContent = film.muted ? 'Sound on' : 'Sound off';
+  }
+  film.muted = true;
+  film.onvolumechange = film.onplay = film.onpause = sync;
+  function start() {
+    manualPause = false;
+    film.play().catch(() => { film.muted = true; sync(); });
+  }
+  play.onclick = () => {
+    if (film.paused) start();
+    else { manualPause = true; film.pause(); }
+  };
+  sound.onclick = () => {
+    film.muted = !film.muted;
+    if (!film.muted && film.paused) start();
+    sync();
+  };
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) film.pause();
+      else if (!manualPause && !reduced.matches && film.muted) start();
+    }).observe(panel);
+  }
+  sync();
 })();
 </script>
 </body>
